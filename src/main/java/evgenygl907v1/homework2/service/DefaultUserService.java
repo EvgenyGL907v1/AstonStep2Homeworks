@@ -2,7 +2,9 @@ package evgenygl907v1.homework2.service;
 
 import evgenygl907v1.homework2.dao.UserRepository;
 import evgenygl907v1.homework2.entity.User;
+import evgenygl907v1.homework2.exception.UserNotFoundException;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 import java.util.List;
 
@@ -14,6 +16,7 @@ public class DefaultUserService {
         this.userRepository = userRepository;
     }
 
+    @Transactional
     public User createUser(String name, String email, Integer age) {
         User user = new User(name, email, age);
         return userRepository.save(user);
@@ -21,13 +24,14 @@ public class DefaultUserService {
 
     public User findUser(Long id) {
         return userRepository.findById(id)
-                .orElseThrow(() -> new RuntimeException("Пользователь с id " + id + " не найден"));
+                .orElseThrow(() -> new UserNotFoundException("Пользователь с id " + id + " не найден"));
     }
 
     public List<User> listUsers() {
         return userRepository.findAll();
     }
 
+    @Transactional
     public User updateUser(Long id, String name, String email, Integer age) {
         User user = findUser(id);
         user.setName(name);

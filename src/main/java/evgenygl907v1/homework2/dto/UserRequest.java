@@ -1,8 +1,20 @@
 package evgenygl907v1.homework2.dto;
 
+import jakarta.validation.constraints.*;
+
 public class UserRequest {
+    @NotBlank(message = "Имя не может быть пустым")
+    @Size(max = 50, message = "Имя не может быть длиннее 50 символов")
     private String name;
+
+    @NotBlank(message = "Email не может быть пустым")
+    @Email(message = "Некорректный формат email")
+    @Size(max = 100, message = "Email не может быть длиннее 100 символов")
     private String email;
+
+    @NotNull(message = "Возраст не может быть пустым")
+    @Min(value = 1, message = "Возраст должен быть не меньше 1")
+    @Max(value = 130, message = "Возраст должен быть не больше 130")
     private Integer age;
 
     public UserRequest() {}

@@ -4,6 +4,7 @@ import evgenygl907v1.homework2.dto.UserRequest;
 import evgenygl907v1.homework2.dto.UserResponse;
 import evgenygl907v1.homework2.entity.User;
 import evgenygl907v1.homework2.service.DefaultUserService;
+import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.*;
 
@@ -33,13 +34,13 @@ public class UserController {
 
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
-    public UserResponse createUser(@RequestBody UserRequest request) {
+    public UserResponse createUser(@Valid @RequestBody UserRequest request) {
         User user = userService.createUser(request.getName(), request.getEmail(), request.getAge());
         return toResponse(user);
     }
 
     @PutMapping("/{id}")
-    public UserResponse updateUser(@PathVariable Long id, @RequestBody UserRequest request) {
+    public UserResponse updateUser(@Valid @PathVariable Long id, @RequestBody UserRequest request) {
         User user = userService.updateUser(id, request.getName(), request.getEmail(), request.getAge());
         return toResponse(user);
     }
