@@ -14,7 +14,7 @@
     </parent>
 
     <groupId>evgenygl907v1</groupId>
-    <artifactId>AstonStep2Homeworks</artifactId>
+    <artifactId>user-service</artifactId>
     <version>1.0-SNAPSHOT</version>
 
     <properties>
@@ -88,6 +88,11 @@
             <artifactId>junit-jupiter</artifactId>
             <version>1.21.4</version>
             <scope>test</scope>
+        </dependency>
+
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-kafka</artifactId>
         </dependency>
 
     </dependencies>
