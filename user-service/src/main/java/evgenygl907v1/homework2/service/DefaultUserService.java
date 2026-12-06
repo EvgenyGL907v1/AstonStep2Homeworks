@@ -6,6 +6,8 @@ import evgenygl907v1.homework2.exception.UserNotFoundException;
 import org.springframework.kafka.core.KafkaTemplate;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+import org.springframework.transaction.support.TransactionSynchronization;
+import org.springframework.transaction.support.TransactionSynchronizationManager;
 
 import java.util.List;
 
@@ -24,8 +26,15 @@ public class DefaultUserService {
         User user = new User(name, email, age);
         User saved = userRepository.save(user);
 
-        String jsonMessage = String.format("{\"operation\":\"CREATE\",\"email\":\"%s\"}", saved.getEmail());
-        kafkaTemplate.send("user-events", jsonMessage);
+//        String jsonMessage = String.format("{\"operation\":\"CREATE\",\"email\":\"%s\"}", saved.getEmail());
+//        kafkaTemplate.send("user-events", jsonMessage);
+        TransactionSynchronizationManager.registerSynchronization(new TransactionSynchronization() {
+            @Override
+            public void afterCommit() {
+                String jsonMessage = String.format("{\"operation\":\"CREATE\",\"email\":\"%s\"}", saved.getEmail());
+                kafkaTemplate.send("user-events", jsonMessage);
+            }
+        });
 
         return saved;
     }
@@ -53,7 +62,14 @@ public class DefaultUserService {
         User user = findUser(id);
         userRepository.deleteById(id);
 
-        String jsonMessage = String.format("{\"operation\":\"DELETE\",\"email\":\"%s\"}", user.getEmail());
-        kafkaTemplate.send("user-events", jsonMessage);
+//        String jsonMessage = String.format("{\"operation\":\"DELETE\",\"email\":\"%s\"}", user.getEmail());
+//        kafkaTemplate.send("user-events", jsonMessage);
+        TransactionSynchronizationManager.registerSynchronization(new TransactionSynchronization() {
+            @Override
+            public void afterCommit() {
+                String jsonMessage = String.format("{\"operation\":\"DELETE\",\"email\":\"%s\"}", user.getEmail());
+                kafkaTemplate.send("user-events", jsonMessage);
+            }
+        });
     }
 }
